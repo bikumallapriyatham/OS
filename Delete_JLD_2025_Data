@@ -27,13 +27,22 @@ Namespace OneStream.BusinessRule.Extender.Delete_JLD_2025
 
                     Using dbConn As DbConnInfo = BRApi.Database.CreateApplicationDbConnInfo(si)
 
-                        Dim sql As String = "WHILE 1 = 1 BEGIN " &
-                                            "DELETE TOP (25000) FROM XFC_FPA_JLD " &
-                                            "WHERE FISCAL_YEAR = 2025; " &
-                                            "IF @@ROWCOUNT = 0 BREAK; " &
-                                            "END;"
+                        Dim rowsDeleted As Long = 0
 
-                        BRApi.Database.ExecuteActionQuery(dbConn, sql, False, False)
+                        Dim sql As String = "SET NOCOUNT ON; " &
+                                            "DELETE TOP (10000) FROM XFC_FPA_JLD " &
+                                            "WHERE FISCAL_YEAR = 2025; " &
+                                            "SELECT @@ROWCOUNT AS DeletedRows;"
+
+                        Do
+
+                            Using dt As DataTable = BRApi.Database.ExecuteSql(dbConn, sql, False)
+
+                                rowsDeleted = Convert.ToInt64(dt.Rows(0)("DeletedRows"))
+
+                            End Using
+
+                        Loop While rowsDeleted > 0
 
                     End Using
 
