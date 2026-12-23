@@ -12,3 +12,15 @@ SELECT FISCAL_YEAR,
 FROM XFC_FPA_JLD
 GROUP BY FISCAL_YEAR
 ORDER BY FISCAL_YEAR;
+
+
+Hi Rebecca and team,
+
+I tried Cam’s suggestion and cleared the 2025 data from the XFC_FPA_JLD table in the Functional Testing application. I also confirmed that only 2026 data remains in the table.
+
+However, the UAT elastic pool utilization is still at 88.14%, with no significant change in the database size after the cleanup.
+
+Please let me know your thoughts on this.
+
+Thanks,  
+Priyatham
