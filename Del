@@ -24,3 +24,15 @@ Please let me know your thoughts on this.
 
 Thanks,  
 Priyatham
+
+
+
+Hi Rebecca,
+
+I cleared the Actual data from both GL Recon cubes (US and Canada) in the Functional Testing application. However, this only freed up approximately 12 MB, with no significant change in the UAT elastic pool utilization.
+
+I also reviewed the supporting documents in Account Reconciliation. Removing the 2024 and 2025 supporting documents could potentially free up around 8.58 GB. Based on my understanding, the solution doesn't provide a direct bulk deletion option, so we may need to develop a custom business rule. This will take some time to implement and validate, especially since most of the documents are associated with approved reconciliations.
+
+I wanted to check with you before proceeding. Please let me know your thoughts on removing these supporting documents from the Functional Testing application.
+
+Thanks,
