@@ -1,38 +1,23 @@
-SELECT 
-    FISCAL_YEAR,
-    ACCOUNTING_PERIOD,
-    COUNT_BIG(*) AS TotalRows
-FROM XFC_FPA_JLD
-GROUP BY FISCAL_YEAR, ACCOUNTING_PERIOD
-ORDER BY FISCAL_YEAR, ACCOUNTING_PERIOD;
+Ticket Title
 
+Exclude Account Reconciliation Supporting Documents During Application Copy
 
-SELECT FISCAL_YEAR,
-       COUNT_BIG(*) AS TotalRows
-FROM XFC_FPA_JLD
-GROUP BY FISCAL_YEAR
-ORDER BY FISCAL_YEAR;
+Description
 
+Hi OneStream Support,
 
-Hi Rebecca and team,
+We are currently exploring options to reduce elastic pool storage utilization in our environments, particularly when creating application copies for testing purposes.
 
-I tried Cam’s suggestion and cleared the 2025 data from the XFC_FPA_JLD table in the Functional Testing application. I also confirmed that only 2026 data remains in the table.
+We identified that supporting documents associated with Account Reconciliation for 2024 and 2025 alone occupy approximately 8.58 GB in one of our testing applications. Most of these documents are associated with approved reconciliations.
 
-However, the UAT elastic pool utilization is still at 88.14%, with no significant change in the database size after the cleanup.
+Could you please advise on the following?
+- Is there an option to exclude Account Reconciliation supporting documents when creating an application copy?
+- Is there a straightforward, supported process to bulk-delete historical supporting documents from existing application copies without impacting reconciliation data, approval statuses, or other application functionality?
+- Is there a standard utility or administrative process available to accomplish this without developing a custom business rule?
+- Are there any recommended best practices for minimizing database storage consumption when creating application copies?
+Our objective is to reduce unnecessary storage utilization in testing applications while preserving the required application data and functionality.
 
-Please let me know your thoughts on this.
-
-Thanks,  
-Priyatham
-
-
-
-Hi Rebecca,
-
-I cleared the Actual data from both GL Recon cubes (US and Canada) in the Functional Testing application. However, this only freed up approximately 12 MB, with no significant change in the UAT elastic pool utilization.
-
-I also reviewed the supporting documents in Account Reconciliation. Removing the 2024 and 2025 supporting documents could potentially free up around 8.58 GB. Based on my understanding, the solution doesn't provide a direct bulk deletion option, so we may need to develop a custom business rule. This will take some time to implement and validate, especially since most of the documents are associated with approved reconciliations.
-
-I wanted to check with you before proceeding. Please let me know your thoughts on removing these supporting documents from the Functional Testing application.
+Please let us know the recommended approach and any associated considerations.
 
 Thanks,
+Priyatham
